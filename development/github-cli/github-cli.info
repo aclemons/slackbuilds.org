@@ -3,8 +3,10 @@ VERSION="2.107.0"
 HOMEPAGE="https://cli.github.com/"
 DOWNLOAD="https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_linux_386.deb"
 MD5SUM="1d675a1456e8f69ad49e3a77e6fd7baf"
-DOWNLOAD_x86_64="https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_linux_amd64.deb"
-MD5SUM_x86_64="b67b224aa2dd209b863c4df99801d5e7"
+DOWNLOAD_x86_64="https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_linux_amd64.deb \
+                 https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_linux_arm64.deb"
+MD5SUM_x86_64="b67b224aa2dd209b863c4df99801d5e7 \
+               3ded40984fb3231fbda39e9e3d42cb3c"
 REQUIRES=""
 MAINTAINER="Ebben Aries"
 EMAIL="slackbuilds@dscp.org"
