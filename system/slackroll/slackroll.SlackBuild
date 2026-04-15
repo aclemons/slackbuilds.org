@@ -3,7 +3,7 @@
 # Slackware build script for slackroll
 
 # Copyright 2011-2018,2020-2022 Andrew Clemons, Wellington New Zealand
-# Copyright 2022-2024 Andrew Clemons, Tokyo Japan
+# Copyright 2022-2026 Andrew Clemons, Tokyo Japan
 # All rights reserved.
 #
 # Redistribution and use of this script, with or without modification, is
@@ -26,8 +26,9 @@
 cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=slackroll
-VERSION=${VERSION:-v55}
-SRCVER=${VERSION#v}
+VERSION=${VERSION:-git9ac1e69}
+SRCVER=${SRCVER:-9ac1e69edc05eb0f9ed510a3bfcb19aa6debde1d}
+TAGVER=${TAGVER:-v55}
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
@@ -69,11 +70,11 @@ install -m 644 slackroll.1 $PKG/usr/man/man1
 find $PKG/usr/man -type f -exec gzip -9 {} \;
 for i in $( find $PKG/usr/man -type l ) ; do ln -s $( readlink $i ).gz $i.gz ; rm $i ; done
 
-mkdir -p $PKG/usr/doc/$PRGNAM-$VERSION
+mkdir -p $PKG/usr/doc/$PRGNAM-$TAGVER
 cp -a \
   COPYING helpfiles \
-  $PKG/usr/doc/$PRGNAM-$VERSION
-cat $CWD/$PRGNAM.SlackBuild > $PKG/usr/doc/$PRGNAM-$VERSION/$PRGNAM.SlackBuild
+  $PKG/usr/doc/$PRGNAM-$TAGVER
+cat $CWD/$PRGNAM.SlackBuild > $PKG/usr/doc/$PRGNAM-$TAGVER/$PRGNAM.SlackBuild
 
 mkdir -p $PKG/install
 cat $CWD/slack-desc > $PKG/install/slack-desc
