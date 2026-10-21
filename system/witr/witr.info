@@ -4,9 +4,11 @@ HOMEPAGE="https://github.com/pranshuparmar/witr"
 DOWNLOAD="UNSUPPORTED"
 MD5SUM=""
 DOWNLOAD_x86_64="https://github.com/pranshuparmar/witr/releases/download/v0.4.0/witr-linux-amd64 \
-https://github.com/pranshuparmar/witr/releases/download/v0.4.0/witr.1"
+                 https://github.com/pranshuparmar/witr/releases/download/v0.4.0/witr-linux-arm64 \
+                 https://github.com/pranshuparmar/witr/releases/download/v0.4.0/witr.1"
 MD5SUM_x86_64="c27734a1df3ac6ab25859a7ead351bbe \
-24e80bd84ce602e36a94bb737bc0faff"
+               b4f7af601ab25e15907ad6303d670eee \
+               24e80bd84ce602e36a94bb737bc0faff"
 REQUIRES=""
 MAINTAINER="Ioannis Anagnostakis"
 EMAIL="rizitis@gmail.com"
