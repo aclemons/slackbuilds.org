@@ -13,7 +13,7 @@ concurrency:
 
 env:
   # renovate: datasource=docker depName=aclemons/sbo-maintainer-tools versioning=loose
-  SBO_MAINTAINER_TOOLS_IMAGE: aclemons/sbo-maintainer-tools:0.9.10@sha256:76e2d677967ba1ed9932deffafea4cd54601126bb6bdd98f45ea69cd0112d80c
+  SBO_MAINTAINER_TOOLS_IMAGE: aclemons/sbo-maintainer-tools:0.9.10@sha256:22bc4a6753b16b9b956dba91fb10fb3cfb0e0353e03f8a35783acc2ed173108e
 
 jobs:
   pr-checks:
