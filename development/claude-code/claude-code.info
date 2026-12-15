@@ -1,12 +1,12 @@
 PRGNAM="claude-code"
-VERSION="2.1.337"
+VERSION="2.1.348"
 HOMEPAGE="https://github.com/anthropics/claude-code"
 DOWNLOAD="UNSUPPORTED"
 MD5SUM=""
-DOWNLOAD_x86_64="https://registry.npmjs.org/@anthropic-ai/claude-code-linux-x64/-/claude-code-linux-x64-2.1.337.tgz \
-                 https://registry.npmjs.org/@anthropic-ai/claude-code-linux-arm64/-/claude-code-linux-arm64-2.1.337.tgz"
-MD5SUM_x86_64="c7f9bfc4dfeb1d86048a73531cdc2786 \
-               7957d6c9d38f7a0ef076c53b316172d0"
+DOWNLOAD_x86_64="https://registry.npmjs.org/@anthropic-ai/claude-code-linux-x64/-/claude-code-linux-x64-2.1.348.tgz \
+                 https://registry.npmjs.org/@anthropic-ai/claude-code-linux-arm64/-/claude-code-linux-arm64-2.1.348.tgz"
+MD5SUM_x86_64="88716e74baa5b02d79a7fd6f37304765 \
+               aeea7c6e7a2574580848f382b788f537"
 REQUIRES=""
 MAINTAINER="Nicholas B. Hubbard"
 EMAIL="nicholashubbard@posteo.net"
