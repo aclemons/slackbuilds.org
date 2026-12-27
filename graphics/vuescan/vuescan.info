@@ -5,8 +5,8 @@ DOWNLOAD="UNSUPPORTED"
 MD5SUM=""
 DOWNLOAD_x86_64="https://d2bwyyzfw77fhf.cloudfront.net/vuea6498.tgz \
                  https://d2bwyyzfw77fhf.cloudfront.net/vuex6498.tgz"
-MD5SUM_x86_64="f3d1fdd0858acbb404c71c4b445b3d5f \
-               bd3f7d629e82dc05f3fdc3ffec4f573d"
+MD5SUM_x86_64="e236cf6f1d221481fc95aa8b01ee08f3 \
+               32aaad6cae002522c9f727cc1521994f"
 REQUIRES=""
 MAINTAINER="Andrew Clemons"
 EMAIL="andrew.clemons@gmail.com"
