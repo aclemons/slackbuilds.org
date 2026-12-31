@@ -28,8 +28,8 @@
 cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=docker-cli
-VERSION=${VERSION:-29.7.2}
-GITHASH=${GITHASH:-a7dcaa6fdb6ed04aacbfdc76357fdae01605609e}
+VERSION=${VERSION:-29.10.2}
+GITHASH=${GITHASH:-57d3ebd50e85d419aea23dcbab0d012e0863e930}
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
@@ -71,6 +71,9 @@ find -L . \
 mkdir build
 mv vendor build/src
 ln -sf $TMP/$SRCNAM-$VERSION build/src/github.com/docker/cli
+
+export GOTOOLCHAIN=local
+export GOPROXY=off
 
 GO111MODULE=auto \
 DISABLE_WARN_OUTSIDE_CONTAINER=1 \
