@@ -2,3 +2,9 @@ Containerd is a daemon to control runC, built for performance and
 density. Containerd leverages runC's advanced features such as seccomp
 and user namespace support as well as checkpoint and restore for
 cloning and live migration of containers.
+
+Optional dependencies: cni-plugins
+
+If you use cni-plugins from SBo, you'll need to point containerd's
+cri plugin at /usr/libexec/cni through its bin_dirs setting (since
+that is where they located in that package).
