@@ -25,7 +25,7 @@
 cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=golangci-lint
-VERSION=${VERSION:-2.13.2}
+VERSION=${VERSION:-2.16.0}
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
@@ -55,6 +55,7 @@ cd $TMP
 rm -rf $PRGNAM-$VERSION
 tar xvf $CWD/$PRGNAM-$VERSION.tar.gz
 cd $PRGNAM-$VERSION
+tar xvf $CWD/$PRGNAM-$VERSION-vendor.tar.gz
 chown -R root:root .
 rm -rf test
 find -L . \
@@ -63,19 +64,24 @@ find -L . \
  \( -perm 666 -o -perm 664 -o -perm 640 -o -perm 600 -o -perm 444 \
   -o -perm 440 -o -perm 400 \) -exec chmod 644 {} \;
 
-GO_LDFLAGS="-X main.version=$VERSION -X main.commit=$(bsdcat $CWD/$PRGNAM-$VERSION.tar.gz | git get-tar-commit-id | cut -c 1-7) -X main.date=$(date -u "+%Y-%m-%dT%TZ")"
+export GOTOOLCHAIN=local
+export GOPROXY=off
+
+GO_LDFLAGS="-X main.version=$VERSION -X main.commit=$(bsdcat $CWD/$PRGNAM-$VERSION.tar.gz | git get-tar-commit-id | cut -c 1-7) -X main.date=$(date -u "+%Y-%m-%dT%TZ") -X main.goVersion=$(go env GOVERSION)"
 
 if [ "$ARCH" = "aarch64" ] ; then
   GO_LDFLAGS="-extldflags=-fuse-ld=bfd $GO_LDFLAGS"
 fi
 
-go build -v -ldflags "$GO_LDFLAGS" ./cmd/golangci-lint
+go build -v -mod=vendor -ldflags "$GO_LDFLAGS" ./cmd/golangci-lint
 
 ./golangci-lint completion bash > $PRGNAM.bash
+./golangci-lint completion fish > $PRGNAM.fish
 ./golangci-lint completion zsh > $PRGNAM.zsh
 
 install -Dm755 $PRGNAM -t $PKG/usr/bin
 install -Dm644 $PRGNAM.bash $PKG/usr/share/bash-completion/completions/$PRGNAM
+install -Dm644 $PRGNAM.fish $PKG/usr/share/fish/vendor_completions.d/$PRGNAM.fish
 install -Dm644 $PRGNAM.zsh $PKG/usr/share/zsh/site-functions/_$PRGNAM
 
 find $PKG -print0 | xargs -0 file | grep -e "executable" -e "shared object" | grep ELF \
