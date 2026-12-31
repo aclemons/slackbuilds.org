@@ -29,8 +29,8 @@
 cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=runc
-VERSION=${VERSION:-1.4.5}
-GITHASH=${GITHASH:-553be1d247172e1ad6487c867e509ff153165b18}
+VERSION=${VERSION:-1.6.1}
+GITHASH=${GITHASH:-37b7bd4ed6b544b5fe01ef2787252aff23531f21}
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
@@ -70,7 +70,8 @@ find -L . \
 export GOTOOLCHAIN=local
 export GOPROXY=off
 
-make COMMIT=$GITHASH
+# libpathrs not yet available on sbo
+make COMMIT=$GITHASH RUNC_BUILDTAGS="-libpathrs"
 make man
 make install BINDIR=$PKG/usr/bin
 make install-bash PREFIX=$PKG/usr
