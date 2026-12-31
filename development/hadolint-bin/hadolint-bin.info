@@ -1,12 +1,12 @@
 PRGNAM="hadolint-bin"
-VERSION="2.17.0"
+VERSION="2.20.0"
 HOMEPAGE="https://github.com/hadolint/hadolint"
 DOWNLOAD="UNSUPPORTED"
 MD5SUM=""
-DOWNLOAD_x86_64="https://github.com/hadolint/hadolint/releases/download/v2.17.0/hadolint-linux-x86_64 \
-                 https://github.com/hadolint/hadolint/releases/download/v2.17.0/hadolint-linux-arm64"
-MD5SUM_x86_64="25a453b371c54b6b76c50d67f2ac0fde \
-               36b78a1f05f5465702b40ddc6cd9af16"
+DOWNLOAD_x86_64="https://github.com/hadolint/hadolint/releases/download/v2.20.0/hadolint-linux-x86_64 \
+                 https://github.com/hadolint/hadolint/releases/download/v2.20.0/hadolint-linux-arm64"
+MD5SUM_x86_64="982793ababc0faa463373a07103706ea \
+               8f398f37a36c14d222477f3a9fd4531f"
 REQUIRES=""
 MAINTAINER="Andrew Clemons"
 EMAIL="andrew.clemons@gmail.com"
