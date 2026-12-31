@@ -27,8 +27,8 @@
 cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=containerd
-VERSION=${VERSION:-1.7.36}
-GITHASH=${GITHASH:-2892c2042ee7fbd3be0e5bdc675e07b5acedb0bf}
+VERSION=${VERSION:-2.4.4}
+GITHASH=${GITHASH:-575b6ec1f834632945ce544c157809932e75af95}
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
@@ -65,20 +65,17 @@ find -L . \
  \( -perm 666 -o -perm 664 -o -perm 640 -o -perm 600 -o -perm 444 \
   -o -perm 440 -o -perm 400 \) -exec chmod 644 {} \;
 
-sed -i \
-  -e "s/git describe --match.*$/echo ${VERSION})/" \
-  -e "s/git rev-parse HEAD.*$/echo ${GITHASH})/" \
-  -e 's/-s -w //' \
-  Makefile
+export GO111MODULE=on
+export GOTOOLCHAIN=local
+export GOPROXY=off
 
-mkdir build
-
-GO111MODULE=auto \
-make \
-  BUILDTAGS="seccomp" \
-  GIT_COMMIT=$GITHASH \
-  GOPATH=$TMP/$PRGNAM-$VERSION/build
+make VERSION="v$VERSION" REVISION="$GITHASH"
+make man
 make install DESTDIR=$PKG PREFIX=/usr
+
+install -Dm644 -t $PKG/usr/man/man5 man/*.5
+install -Dm644 -t $PKG/usr/man/man8 man/*.8
+find $PKG/usr/man -type f -exec gzip -9 {} \;
 
 mkdir -p $PKG/usr/doc/$PRGNAM-$VERSION
 cp -a README.md LICENSE NOTICE $PKG/usr/doc/$PRGNAM-$VERSION
