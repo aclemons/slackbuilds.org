@@ -1,22 +1,58 @@
-diff -Naur cli-v1.102.0.orig/cmd/glab/main.go cli-v1.102.0/cmd/glab/main.go
---- cli-v1.102.0.orig/cmd/glab/main.go	2026-06-06 04:00:27.000000000 +0900
-+++ cli-v1.102.0/cmd/glab/main.go	2026-06-16 21:12:11.708520578 +0900
-@@ -115,8 +115,6 @@
- 	rootCmd := commands.NewCmdRoot(cmdFactory)
- 	cmd, _, err := rootCmd.Traverse(expandedArgs)
+diff -Naur cli-v1.141.0.orig/cmd/glab/main.go cli-v1.141.0/cmd/glab/main.go
+--- cli-v1.141.0.orig/cmd/glab/main.go	2026-12-22 09:14:39.000000000 +0900
++++ cli-v1.141.0/cmd/glab/main.go	2026-12-31 21:10:56.644606068 +0900
+@@ -176,7 +176,6 @@
+ 	tableprinter.SetIsTTY(cmdFactory.IO().IsOutputTTY())
  
--	setupTelemetryHook(cfg, cmdFactory, cmd)
--
- 	if err != nil || cmd == rootCmd {
- 		originalArgs := expandedArgs
- 		isShell := false
-@@ -194,12 +192,6 @@
+ 	rootCmd.SetArgs(expandedArgs)
+-	setupTelemetryHook(cfg, cmdFactory, rootCmd, expandedArgs)
+ 
+ 	// Convert markdown [text](url) links in command Long and Example fields to
+ 	// OSC 8 terminal hyperlinks, or "text (url)" when hyperlinks are off, before
+@@ -212,7 +211,7 @@
+ 	if expandedArgs != nil {
+ 		argCommand = expandedArgs[0]
  	}
+-	if !update.ShouldSkipUpdate(argCommand) && !ranFromAgentHook(rootCmd, expandedArgs) && !machineInvoked(rootCmd, expandedArgs) {
++	if !update.ShouldSkipUpdate(argCommand) {
+ 		update.MaybeShowPostUpgradeBanner(cmdFactory.IO(), cmdFactory.Config(), cmdFactory.BuildInfo(), nil)
+ 		checkForUpdate(cmdFactory, rootCmd, debug)
+ 		if cmd, _, err := rootCmd.Find(expandedArgs); err == nil {
+@@ -240,27 +239,6 @@
+ 	return uid != euid || gid != egid
  }
  
--func setupTelemetryHook(cfg config.Config, f cmdutils.Factory, cmd *cobra.Command) {
+-// ranFromAgentHook reports whether the command in args ran from an agent's hook
+-// that waits for it. The agent reads the hook's output, and waits for it to
+-// exit.
+-func ranFromAgentHook(rootCmd *cobra.Command, args []string) bool {
+-	cmd, _, err := rootCmd.Find(args)
+-	return err == nil && runByAgentHook(cmd)
+-}
+-
+-// machineInvoked reports whether the command in args is one that telemetry
+-// skips because shells, Git, the go command, or glab itself run it, so the
+-// update check and the minder setup offer must not follow it either.
+-func machineInvoked(rootCmd *cobra.Command, args []string) bool {
+-	cmd, _, err := rootCmd.Find(args)
+-	if err != nil {
+-		return false
+-	}
+-	_, _, fullCommand := parseCommand(strings.Split(cmd.CommandPath(), " "))
+-	_, skip := telemetrySkippedCommands[fullCommand]
+-	return skip
+-}
+-
+ // configError reports a configuration glab cannot read. The MCP attribution
+ // headers helper still prints its empty headers, because Claude Code expects
+ // a JSON object from it.
+@@ -276,12 +254,6 @@
+ 	return 1
+ }
+ 
+-func setupTelemetryHook(cfg config.Config, f cmdutils.Factory, rootCmd *cobra.Command, args []string) {
 -	if isTelemetryEnabled(cfg) {
--		cobra.OnFinalize(addTelemetryHook(f, cmd))
+-		cobra.OnFinalize(addTelemetryHook(f, rootCmd, args))
 -	}
 -}
 -
