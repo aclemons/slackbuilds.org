@@ -1,8 +1,10 @@
 PRGNAM="tflint"
-VERSION="0.65.0"
+VERSION="0.66.0"
 HOMEPAGE="https://github.com/terraform-linters/tflint"
-DOWNLOAD="https://github.com/terraform-linters/tflint/archive/v0.65.0/tflint-0.65.0.tar.gz"
-MD5SUM="6be77016c9a232d28c625757f5917a37"
+DOWNLOAD="https://github.com/terraform-linters/tflint/archive/v0.66.0/tflint-0.66.0.tar.gz \
+          https://github.com/aclemons/sbo-vendor-tarballs/releases/download/tflint-0.66.0/tflint-0.66.0-vendor.tar.gz"
+MD5SUM="923a8a0ab1a1276330fce7f926f82f2a \
+        019158a897457f2d80a1416d528af9b8"
 DOWNLOAD_x86_64=""
 MD5SUM_x86_64=""
 REQUIRES="google-go-lang"
