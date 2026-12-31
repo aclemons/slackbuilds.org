@@ -26,8 +26,8 @@
 cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=slackroll
-VERSION=${VERSION:-git9ac1e69}
-SRCVER=${SRCVER:-9ac1e69edc05eb0f9ed510a3bfcb19aa6debde1d}
+VERSION=${VERSION:-git8aa4a29}
+SRCVER=${SRCVER:-8aa4a29f9c331a73ff70f97905bb252b801f56f1}
 TAGVER=${TAGVER:-v55}
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
