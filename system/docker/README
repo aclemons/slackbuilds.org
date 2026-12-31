@@ -4,14 +4,6 @@ that a developer builds and tests on a laptop can run at scale, in
 production, on VMs, bare metal, OpenStack clusters, public clouds and
 more.
 
-To use docker as a limited user, add your user to the 'docker' group:
-
-  # groupadd -r -g 281 docker
-  # usermod -a -G docker <your_username>
-
-This will require logging out and back in and also restarting docker
-daemon.
-
 To have the docker daemon start and stop with your host,
 add to /etc/rc.d/rc.local:
 
@@ -29,7 +21,33 @@ If you are interested in enabling cgroup memory resource control over
 swap as well, then append "swapaccount=1" to your kernel's parameters.
 This is often in /etc/lilo.conf, on the "append" variable.
 
+To use docker as a limited user, add your user to the 'docker' group:
+
+  # groupadd -r -g 281 docker
+  # usermod -a -G docker <your_username>
+
+This will require logging out and back in and also restarting docker
+daemon.
+
+Rootless mode (running the daemon as a normal user) is also supported.
+Extra dependencies required:
+
+  - rootlesskit (not yet available on SBo)
+  - slirp4netns or passt (optional, for networking. slirp4netns preferred)
+  - subordinate id ranges for your user, for example:
+
+      # echo "<your_username>:100000:65536" >> /etc/subuid
+      # echo "<your_username>:100000:65536" >> /etc/subgid
+
+From a login session as your user, create the docker cli context:
+
+  $ dockerd-rootless-setuptool.sh install
+
+You'll need to start the daemon manually (for example from ~/.xinitrc):
+
+  $ dockerd-rootless.sh &
+
 NOTE: google-go-lang is only needed at compile time - not needed for
 runtime.
 
-Docker doesn't support x86, only x86_64.
+Docker doesn't support x86, only x86_64/aarch64.

@@ -27,8 +27,8 @@
 cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=docker
-VERSION=${VERSION:-29.7.2}
-GITHASH=${GITHASH:-6a43e3d}
+VERSION=${VERSION:-29.10.2}
+GITHASH=${GITHASH:-d47b4722349508a1cdad9fe684a649feedec33de}
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
@@ -67,6 +67,9 @@ find -L . \
  \( -perm 666 -o -perm 664 -o -perm 640 -o -perm 600 -o -perm 444 \
   -o -perm 440 -o -perm 400 \) -exec chmod 644 {} \;
 
+export GOTOOLCHAIN=local
+export GOPROXY=off
+
 export AUTO_GOPATH=1
 export DOCKER_GITCOMMIT=$GITHASH
 export DOCKER_BUILDTAGS="seccomp"
@@ -89,11 +92,13 @@ install -D -m 0755 bundles/dynbinary-daemon/docker-proxy \
   $PKG/usr/bin/docker-proxy
 strip --strip-unneeded $PKG/usr/bin/docker-proxy
 
+# rootless support
+install -D -m 0755 contrib/dockerd-rootless.sh \
+  $PKG/usr/bin/dockerd-rootless.sh
+install -D -m 0755 contrib/dockerd-rootless-setuptool.sh \
+  $PKG/usr/bin/dockerd-rootless-setuptool.sh
+
 # Integrate required components.
-ln -s runc $PKG/usr/bin/docker-runc
-ln -s containerd $PKG/usr/bin/docker-containerd
-ln -s containerd-shim $PKG/usr/bin/docker-containerd-shim
-ln -s ctr $PKG/usr/bin/docker-containerd-ctr
 ln -s tini-static $PKG/usr/bin/docker-init
 
 install -D -m 0644 $CWD/config/docker.default $PKG/etc/default/docker.new
