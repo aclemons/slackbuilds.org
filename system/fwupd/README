@@ -2,3 +2,7 @@ fwupd - A simple daemon to allow session software to update firmware
 
 This project aims to make updating firmware on Linux automatic, safe and
 reliable.
+
+2.1.8 is the last version that support Slackware 15.0. Starting with
+2.1.9, fwupd requires at least verseion 1.0.27 of libusb. fwupd has
+already been added to -current.
