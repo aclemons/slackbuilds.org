@@ -1,66 +1,10 @@
 PRGNAM="gopls"
-VERSION="0.24.0"
+VERSION="0.25.0"
 HOMEPAGE="https://github.com/golang/tools/blob/master/gopls"
-DOWNLOAD="https://github.com/golang/tools/archive/gopls/v0.24.0/tools-gopls-v0.24.0.tar.gz \
-          https://github.com/fatih/gomodifytags/archive/f3939df9aa3cc13eb51e50268af256b4f9272cdb/gomodifytags-f3939df9aa3cc13eb51e50268af256b4f9272cdb.tar.gz \
-          https://github.com/fsnotify/fsnotify/archive/v1.9.0/fsnotify-1.9.0.tar.gz \
-          https://github.com/google/go-cmp/archive/v0.7.0/go-cmp-0.7.0.tar.gz \
-          https://github.com/jba/templatecheck/archive/v0.7.1/templatecheck-0.7.1.tar.gz \
-          https://github.com/modelcontextprotocol/go-sdk/archive/v1.8.0/go-sdk-1.8.0.tar.gz \
-          https://github.com/golang/mod/archive/v0.41.0/mod-0.41.0.tar.gz \
-          https://github.com/golang/net/archive/v0.59.0/net-0.59.0.tar.gz \
-          https://github.com/golang/sync/archive/v0.23.0/sync-0.23.0.tar.gz \
-          https://github.com/golang/telemetry/archive/ed294f9431572147af3f0aaa3fe932a93b698664/telemetry-ed294f9431572147af3f0aaa3fe932a93b698664.tar.gz \
-          https://github.com/golang/text/archive/v0.42.0/text-0.42.0.tar.gz \
-          https://github.com/golang/tools/archive/24a65270771e7a9b6b3385b45eefaf454a2439d2/tools-24a65270771e7a9b6b3385b45eefaf454a2439d2.tar.gz \
-          https://github.com/golang/vuln/archive/v1.8.0/vuln-1.8.0.tar.gz \
-          https://github.com/go-yaml/yaml/archive/v3.0.1/yaml-3.0.1.tar.gz \
-          https://github.com/dominikh/go-tools/archive/2026.2.1/go-tools-2026.2.1.tar.gz \
-          https://github.com/mvdan/gofumpt/archive/v0.12.0/gofumpt-0.12.0.tar.gz \
-          https://github.com/mvdan/xurls/archive/v2.6.0/xurls-2.6.0.tar.gz \
-          https://github.com/BurntSushi/toml/archive/v1.6.0/toml-1.6.0.tar.gz \
-          https://github.com/fatih/camelcase/archive/v1.0.0/camelcase-1.0.0.tar.gz \
-          https://github.com/fatih/structtag/archive/v1.2.0/structtag-1.2.0.tar.gz \
-          https://github.com/google/jsonschema-go/archive/v0.4.3/jsonschema-go-0.4.3.tar.gz \
-          https://github.com/google/safehtml/archive/v0.1.0/safehtml-0.1.0.tar.gz \
-          https://github.com/segmentio/asm/archive/v1.2.1/asm-1.2.1.tar.gz \
-          https://github.com/segmentio/encoding/archive/v0.5.4/encoding-0.5.4.tar.gz \
-          https://github.com/yosida95/uritemplate/archive/v3.0.2/uritemplate-3.0.2.tar.gz \
-          https://github.com/golang/exp/archive/85c1c2202aba13ab812be55279024d8594344c1f/exp-85c1c2202aba13ab812be55279024d8594344c1f.tar.gz \
-          https://github.com/golang/oauth2/archive/v0.37.0/oauth2-0.37.0.tar.gz \
-          https://github.com/golang/sys/archive/v0.48.0/sys-0.48.0.tar.gz \
-          https://github.com/golang/time/archive/v0.16.0/time-0.16.0.tar.gz \
-          https://github.com/go-check/check/archive/41f04d3bba15/check-41f04d3bba152ddec2103e299fed053415705330.tar.gz"
-MD5SUM="af6d486d5af1a2a17d69b94f67e99b3e \
-        95ed236bdd696c84c3494981da5d402e \
-        5454c1d94d5cf135b2b636908fc78632 \
-        b0fc75e6a1729b48ac6b9749c8c03e74 \
-        21b625824b51a500bc55eaef5ce86cc2 \
-        451a06a22ce38b8f4ce41d7be9ef4e57 \
-        b33f8a33442d33abbb42102249bcc901 \
-        0128bfa55f990d2a88c95db1c6d79e63 \
-        07c5c582898a6358fd50a78c3cd52cf1 \
-        9d35501307226d576383fd74e6586c2b \
-        822d37412140f86d064541f0847959b4 \
-        269cf6903fa0080aa4eb25f712f66030 \
-        dbd9bce96e85b7fcde17dda9c22d95b8 \
-        3653fca1491a8b432d590ed3dab3aa77 \
-        23c7c494e8c9575ff05d7e25de8d0641 \
-        d22044a3566112638635c220b87fdc30 \
-        238f2bda4e0a4af1752d76144fca5bb7 \
-        d4ceb8b16213b352a6c1a69d076a673a \
-        b64653f9dbb4cbba76cb6db8fe1a3915 \
-        e03fd25ae9d0e4ea372210d34edb149d \
-        94a1df1d63e47733cf923ce6b2c4a8ea \
-        0afb04677657c6b89731d821f76609f9 \
-        01ba8154de42674fd4b4c700d336cf81 \
-        bce750131de9323068fc0dce924550d4 \
-        15c38fb3dd372ca8aa1cc1bf792b0963 \
-        3ee035ad7701dbfae2749db0d2a02527 \
-        4ad115673359158e0e8b196150c355a4 \
-        d8002a6aa13c876fcb6a9369b06fbf0d \
-        e814e742b82f7789eac52fa71e27f1d0 \
-        ca74fba3376956fd467a537b4ac8cc57"
+DOWNLOAD="https://github.com/golang/tools/archive/gopls/v0.25.0/tools-gopls-v0.25.0.tar.gz \
+          https://github.com/aclemons/sbo-vendor-tarballs/releases/download/gopls-0.25.0/gopls-0.25.0-vendor.tar.gz"
+MD5SUM="2e4318dc85fc12a995ffd87ed665a94a \
+        239671695eee9b84fad4da9c22eec378"
 DOWNLOAD_x86_64=""
 MD5SUM_x86_64=""
 REQUIRES="google-go-lang"
