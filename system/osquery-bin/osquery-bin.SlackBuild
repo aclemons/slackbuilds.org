@@ -3,7 +3,7 @@
 # Slackware build script for osquery-bin
 
 # Copyright 2019-2022 Andrew Clemons, Wellington New Zealand
-# Copyright 2022-2026 Andrew Clemons, Tokyo Japan
+# Copyright 2022-2027 Andrew Clemons, Tokyo Japan
 # All rights reserved.
 #
 # Redistribution and use of this script, with or without modification, is
@@ -27,7 +27,7 @@ cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=osquery-bin
 SRCNAM=${PRGNAM%-bin}
-VERSION=${VERSION:-5.23.1}
+VERSION=${VERSION:-5.24.1}
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
@@ -78,8 +78,8 @@ if [ "$ARCH" = "aarch64" ] ; then
 fi
 
 mkdir etc/rc.d
-mv etc/init.d/osqueryd etc/rc.d/rc.osqueryd.new
-rm -rf etc/init.d
+mv opt/osquery/share/osquery/initd/osqueryd etc/rc.d/rc.osqueryd.new
+rm -rf etc/init.d opt/osquery/share/osquery/initd
 
 rm -rf usr/lib/systemd
 rmdir usr/lib
