@@ -1,1 +1,2 @@
-json-parser - Very low footprint JSON parser written in portable ANSI C
+json-parser - Very low footprint DOM-style JSON parser written in
+portable ANSI C

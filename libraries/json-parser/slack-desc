@@ -8,9 +8,9 @@
            |-----handy-ruler------------------------------------------------------|
 json-parser: json-parser (very low footprint JSON parser)
 json-parser:
-json-parser: Very low footprint JSON parser written in portable ANSI C.
-json-parser:
-json-parser: https://github.com/udp/json-parser
+json-parser: Very low footprint DOM-style JSON parser written in portable
+json-parser: ANSI C.
+json-parser: https://github.com/json-parser/json-parser
 json-parser:
 json-parser:
 json-parser:
