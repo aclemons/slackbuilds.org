@@ -32,7 +32,7 @@ daemon.
 Rootless mode (running the daemon as a normal user) is also supported.
 Extra dependencies required:
 
-  - rootlesskit (not yet available on SBo)
+  - rootlesskit
   - slirp4netns or passt (optional, for networking. slirp4netns preferred)
   - subordinate id ranges for your user, for example:
 
