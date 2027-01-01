@@ -70,8 +70,7 @@ find -L . \
 export GOTOOLCHAIN=local
 export GOPROXY=off
 
-# libpathrs not yet available on sbo
-make COMMIT=$GITHASH RUNC_BUILDTAGS="-libpathrs"
+make COMMIT=$GITHASH
 make man
 make install BINDIR=$PKG/usr/bin
 make install-bash PREFIX=$PKG/usr
