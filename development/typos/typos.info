@@ -1,11 +1,11 @@
 PRGNAM="typos"
-VERSION="1.53.0"
+VERSION="1.54.0"
 HOMEPAGE="https://github.com/crate-ci/typos"
-DOWNLOAD="https://github.com/crate-ci/typos/archive/v1.53.0/typos-1.53.0.tar.gz \
+DOWNLOAD="https://github.com/crate-ci/typos/archive/v1.54.0/typos-1.54.0.tar.gz \
           https://static.crates.io/crates/Inflector/Inflector-0.11.4.crate \
           https://static.crates.io/crates/addr2line/addr2line-0.25.1.crate \
           https://static.crates.io/crates/adler2/adler2-2.0.1.crate \
-          https://static.crates.io/crates/ahash/ahash-0.8.14.crate \
+          https://static.crates.io/crates/ahash/ahash-0.8.15.crate \
           https://static.crates.io/crates/aho-corasick/aho-corasick-1.1.5.crate \
           https://static.crates.io/crates/annotate-snippets/annotate-snippets-0.12.18.crate \
           https://static.crates.io/crates/anstream/anstream-1.0.0.crate \
@@ -222,11 +222,11 @@ DOWNLOAD="https://github.com/crate-ci/typos/archive/v1.53.0/typos-1.53.0.tar.gz 
           https://static.crates.io/crates/zerocopy-derive/zerocopy-derive-0.8.27.crate \
           https://static.crates.io/crates/zerocopy/zerocopy-0.8.27.crate \
           https://static.crates.io/crates/zmij/zmij-1.0.21.crate"
-MD5SUM="1ab40df7cac525b89ab77e8fe7fb825a \
+MD5SUM="92d8e9fb46f5b99a3eb0672093fe62c2 \
         b7f1a4cd029f5b6ffbc31b3acd5ae605 \
         6185be920ab1302a8b29a5ed44875324 \
         873036bd52f5fd829bd41b3c2ca0bc08 \
-        198e6c02703637f62dc7034dc3424055 \
+        3f0f3534f7e771c756161705a639fb4e \
         03ec5e162f0cc9b2bdb60193d8193032 \
         2b0d4450eb7c55893a24ef078699a8f0 \
         98d6a6e6b3cd1d9eef459a04ac44bc05 \
