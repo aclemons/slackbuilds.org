@@ -1,12 +1,12 @@
 PRGNAM="vuescan"
-VERSION="9.8.60"
+VERSION="9.8.61"
 HOMEPAGE="https://www.hamrick.com"
 DOWNLOAD="UNSUPPORTED"
 MD5SUM=""
 DOWNLOAD_x86_64="https://d2bwyyzfw77fhf.cloudfront.net/vuea6498.tgz \
                  https://d2bwyyzfw77fhf.cloudfront.net/vuex6498.tgz"
-MD5SUM_x86_64="b126f9e7053403691832a6d5cacdda74 \
-               26b91a4878294b6601ac3b87a6fad1c4"
+MD5SUM_x86_64="75e1a87478625badd0112676369ecde6 \
+               517633281cab1aa1626007a04e5047be"
 REQUIRES=""
 MAINTAINER="Andrew Clemons"
 EMAIL="andrew.clemons@gmail.com"
