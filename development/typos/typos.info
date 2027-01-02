@@ -1,21 +1,18 @@
 PRGNAM="typos"
-VERSION="1.54.0"
+VERSION="1.54.1"
 HOMEPAGE="https://github.com/crate-ci/typos"
-DOWNLOAD="https://github.com/crate-ci/typos/archive/v1.54.0/typos-1.54.0.tar.gz \
+DOWNLOAD="https://github.com/crate-ci/typos/archive/v1.54.1/typos-1.54.1.tar.gz \
           https://static.crates.io/crates/Inflector/Inflector-0.11.4.crate \
-          https://static.crates.io/crates/addr2line/addr2line-0.25.1.crate \
-          https://static.crates.io/crates/adler2/adler2-2.0.1.crate \
-          https://static.crates.io/crates/ahash/ahash-0.8.15.crate \
+          https://static.crates.io/crates/ahash/ahash-0.8.17.crate \
           https://static.crates.io/crates/aho-corasick/aho-corasick-1.1.5.crate \
           https://static.crates.io/crates/annotate-snippets/annotate-snippets-0.12.18.crate \
-          https://static.crates.io/crates/anstream/anstream-1.0.0.crate \
+          https://static.crates.io/crates/anstream/anstream-1.0.1.crate \
           https://static.crates.io/crates/anstyle-parse/anstyle-parse-1.0.0.crate \
           https://static.crates.io/crates/anstyle-query/anstyle-query-1.1.5.crate \
           https://static.crates.io/crates/anstyle-wincon/anstyle-wincon-3.0.11.crate \
-          https://static.crates.io/crates/anstyle/anstyle-1.0.14.crate \
+          https://static.crates.io/crates/anstyle/anstyle-1.0.15.crate \
           https://static.crates.io/crates/anyhow/anyhow-1.0.105.crate \
           https://static.crates.io/crates/assert_fs/assert_fs-1.1.4.crate \
-          https://static.crates.io/crates/backtrace/backtrace-0.3.76.crate \
           https://static.crates.io/crates/bitflags/bitflags-2.11.0.crate \
           https://static.crates.io/crates/bstr/bstr-1.14.0.crate \
           https://static.crates.io/crates/bumpalo/bumpalo-3.20.4.crate \
@@ -28,7 +25,7 @@ DOWNLOAD="https://github.com/crate-ci/typos/archive/v1.54.0/typos-1.54.0.tar.gz 
           https://static.crates.io/crates/clap_derive/clap_derive-4.6.9.crate \
           https://static.crates.io/crates/clap_lex/clap_lex-1.0.0.crate \
           https://static.crates.io/crates/codegenrs/codegenrs-3.0.2.crate \
-          https://static.crates.io/crates/colorchoice-clap/colorchoice-clap-1.0.8.crate \
+          https://static.crates.io/crates/colorchoice-clap/colorchoice-clap-1.0.9.crate \
           https://static.crates.io/crates/colorchoice/colorchoice-1.0.4.crate \
           https://static.crates.io/crates/compact_str/compact_str-0.10.0.crate \
           https://static.crates.io/crates/condtype/condtype-1.3.0.crate \
@@ -58,7 +55,7 @@ DOWNLOAD="https://github.com/crate-ci/typos/archive/v1.54.0/typos-1.54.0.tar.gz 
           https://static.crates.io/crates/enumflags2/enumflags2-0.7.12.crate \
           https://static.crates.io/crates/enumflags2_derive/enumflags2_derive-0.7.12.crate \
           https://static.crates.io/crates/env_filter/env_filter-2.0.0.crate \
-          https://static.crates.io/crates/env_logger/env_logger-0.11.12.crate \
+          https://static.crates.io/crates/env_logger/env_logger-0.11.13.crate \
           https://static.crates.io/crates/equivalent/equivalent-1.0.2.crate \
           https://static.crates.io/crates/errno/errno-0.3.14.crate \
           https://static.crates.io/crates/fastrand/fastrand-2.3.0.crate \
@@ -67,20 +64,19 @@ DOWNLOAD="https://github.com/crate-ci/typos/archive/v1.54.0/typos-1.54.0.tar.gz 
           https://static.crates.io/crates/foldhash/foldhash-0.1.5.crate \
           https://static.crates.io/crates/foldhash/foldhash-0.2.0.crate \
           https://static.crates.io/crates/getrandom/getrandom-0.4.2.crate \
-          https://static.crates.io/crates/gimli/gimli-0.32.3.crate \
           https://static.crates.io/crates/glob/glob-0.3.3.crate \
           https://static.crates.io/crates/globset/globset-0.4.22.crate \
           https://static.crates.io/crates/globwalk/globwalk-0.9.1.crate \
           https://static.crates.io/crates/hashbrown/hashbrown-0.15.5.crate \
           https://static.crates.io/crates/hashbrown/hashbrown-0.17.0.crate \
           https://static.crates.io/crates/heck/heck-0.5.0.crate \
-          https://static.crates.io/crates/human-panic/human-panic-2.0.8.crate \
+          https://static.crates.io/crates/human-panic/human-panic-2.0.9.crate \
           https://static.crates.io/crates/humantime-serde/humantime-serde-1.1.1.crate \
           https://static.crates.io/crates/humantime/humantime-2.3.0.crate \
           https://static.crates.io/crates/id-arena/id-arena-2.3.0.crate \
           https://static.crates.io/crates/ident_case/ident_case-1.0.1.crate \
           https://static.crates.io/crates/ignore/ignore-0.4.35.crate \
-          https://static.crates.io/crates/indexmap/indexmap-2.14.2.crate \
+          https://static.crates.io/crates/indexmap/indexmap-2.15.0.crate \
           https://static.crates.io/crates/is_terminal_polyfill/is_terminal_polyfill-1.70.2.crate \
           https://static.crates.io/crates/itertools/itertools-0.15.0.crate \
           https://static.crates.io/crates/itoa/itoa-1.0.17.crate \
@@ -93,13 +89,11 @@ DOWNLOAD="https://github.com/crate-ci/typos/archive/v1.54.0/typos-1.54.0.tar.gz 
           https://static.crates.io/crates/log/log-0.4.35.crate \
           https://static.crates.io/crates/maplit/maplit-1.0.2.crate \
           https://static.crates.io/crates/memchr/memchr-2.8.0.crate \
-          https://static.crates.io/crates/miniz_oxide/miniz_oxide-0.8.9.crate \
           https://static.crates.io/crates/multiversion_no_op/multiversion_no_op-1.0.0.crate \
           https://static.crates.io/crates/normalize-line-endings/normalize-line-endings-0.3.0.crate \
           https://static.crates.io/crates/ntapi/ntapi-0.4.3.crate \
           https://static.crates.io/crates/objc2-core-foundation/objc2-core-foundation-0.3.2.crate \
           https://static.crates.io/crates/objc2-io-kit/objc2-io-kit-0.3.2.crate \
-          https://static.crates.io/crates/object/object-0.37.3.crate \
           https://static.crates.io/crates/once_cell/once_cell-1.21.4.crate \
           https://static.crates.io/crates/once_cell_polyfill/once_cell_polyfill-1.70.2.crate \
           https://static.crates.io/crates/os_pipe/os_pipe-1.2.3.crate \
@@ -126,7 +120,6 @@ DOWNLOAD="https://github.com/crate-ci/typos/archive/v1.54.0/typos-1.54.0.tar.gz 
           https://static.crates.io/crates/regex-lite/regex-lite-0.1.7.crate \
           https://static.crates.io/crates/regex-syntax/regex-syntax-0.8.12.crate \
           https://static.crates.io/crates/regex/regex-1.13.2.crate \
-          https://static.crates.io/crates/rustc-demangle/rustc-demangle-0.1.27.crate \
           https://static.crates.io/crates/rustc_version/rustc_version-0.4.1.crate \
           https://static.crates.io/crates/rustix/rustix-1.1.4.crate \
           https://static.crates.io/crates/rustversion/rustversion-1.0.23.crate \
@@ -139,11 +132,11 @@ DOWNLOAD="https://github.com/crate-ci/typos/archive/v1.54.0/typos-1.54.0.tar.gz 
           https://static.crates.io/crates/scopeguard/scopeguard-1.2.0.crate \
           https://static.crates.io/crates/semver/semver-1.0.27.crate \
           https://static.crates.io/crates/serde-sarif/serde-sarif-0.8.0.crate \
-          https://static.crates.io/crates/serde/serde-1.0.229.crate \
-          https://static.crates.io/crates/serde_core/serde_core-1.0.229.crate \
-          https://static.crates.io/crates/serde_derive/serde_derive-1.0.229.crate \
+          https://static.crates.io/crates/serde/serde-1.0.230.crate \
+          https://static.crates.io/crates/serde_core/serde_core-1.0.230.crate \
+          https://static.crates.io/crates/serde_derive/serde_derive-1.0.230.crate \
           https://static.crates.io/crates/serde_derive_internals/serde_derive_internals-0.30.0.crate \
-          https://static.crates.io/crates/serde_json/serde_json-1.0.154.crate \
+          https://static.crates.io/crates/serde_json/serde_json-1.0.157.crate \
           https://static.crates.io/crates/serde_regex/serde_regex-1.2.0.crate \
           https://static.crates.io/crates/serde_spanned/serde_spanned-1.1.3.crate \
           https://static.crates.io/crates/shlex/shlex-1.3.0.crate \
@@ -222,21 +215,18 @@ DOWNLOAD="https://github.com/crate-ci/typos/archive/v1.54.0/typos-1.54.0.tar.gz 
           https://static.crates.io/crates/zerocopy-derive/zerocopy-derive-0.8.27.crate \
           https://static.crates.io/crates/zerocopy/zerocopy-0.8.27.crate \
           https://static.crates.io/crates/zmij/zmij-1.0.21.crate"
-MD5SUM="92d8e9fb46f5b99a3eb0672093fe62c2 \
+MD5SUM="180497009b48228e1dcf8e91741e0841 \
         b7f1a4cd029f5b6ffbc31b3acd5ae605 \
-        6185be920ab1302a8b29a5ed44875324 \
-        873036bd52f5fd829bd41b3c2ca0bc08 \
-        3f0f3534f7e771c756161705a639fb4e \
+        c789828017b666c75bac63a4868bb0bc \
         03ec5e162f0cc9b2bdb60193d8193032 \
         2b0d4450eb7c55893a24ef078699a8f0 \
-        98d6a6e6b3cd1d9eef459a04ac44bc05 \
+        78e7cfd19c565b68435f1eb2be2fd538 \
         ff22614d76b61a606442313e71c3e4c2 \
         c7aa5d86dfe62f20aebe2f9e8f2981d6 \
         c03b3c2d00cf63a83ca2798fd7693603 \
-        91cfd4289e3d9ca994b5651a7959fd7c \
+        ecde9e579b302ee4081bc020a67c0937 \
         f254d243c8f97e809e81040d74560ae7 \
         f284015c6e92e2ebefe20989b570ee72 \
-        0234fbff6a32192b355625a61e32bcfe \
         58f403eb1c3a8600210527b17908e37a \
         095c57dbadc2f9d9778d3dc48e572b80 \
         dc601ea7a89ebb25da09dfb36e726f8e \
@@ -249,7 +239,7 @@ MD5SUM="92d8e9fb46f5b99a3eb0672093fe62c2 \
         548b791438a9c424888c8430b3c63bec \
         e2788c8738759b28a40439f09863e56a \
         c79e2f91a0d04f5a39154e8de7d9eb9e \
-        1c9bc752dac4b9fc5429bb1ed3cde013 \
+        699d4f1c580979d4bb8462f00ca963e9 \
         b69f87eec94e36408135e81035235621 \
         9d031b8cd799512b6cbfffadfb98878c \
         5ee6a33a951eebb04a3812a298cf35cf \
@@ -279,7 +269,7 @@ MD5SUM="92d8e9fb46f5b99a3eb0672093fe62c2 \
         580acffb91fe8d66f7fb685bea66679b \
         ff217450f24eee9b0f99514884e6eaf7 \
         95daadf690bb133dac6f704a71b32d04 \
-        d6a6adb38b7e179a1669654ae2635968 \
+        6b29647b50d910342cc012615455825f \
         8ea35f559a34b5a0ba1b063e001773ca \
         dceddd3d936c2195d6fd507e3773bc4e \
         b0a1ffd6b0b5fe67e3dac04cd26b3099 \
@@ -288,20 +278,19 @@ MD5SUM="92d8e9fb46f5b99a3eb0672093fe62c2 \
         fc53a85c912427e1af1278d8f9ef2aa4 \
         e36ee995fbd928f67773e5dbca035c5e \
         8065dcc98df78ac70abdea4c30f4a617 \
-        014715a2e2ea6ec30fc15bb52cbf4ca6 \
         57552c44152b62cf7fdf28a3582457f4 \
         a5f6cf16c480c140377b2bb1ca1717ab \
         7b8257e056ddd1633f8526e8492fb831 \
         ff62c1415be32ef6642213c9ae175170 \
         f00081b2727746c0616456c36ed947e8 \
         ce5935e8063a452913a61e5405b33cb9 \
-        7c8e528001fbb3bdb6e33e6c67793f09 \
+        e4a9cb12362c3ebd85d3c5b3d537f578 \
         c652c81dfe0024377e22814c88d86ed7 \
         58dcdd11424a6c188014840174cf9c0c \
         ecca370386c4c809a464b923a41e775b \
         fe77a3f609b6fd8d5b08f3b2ef14d2ad \
         bf127f996dc706c985c614028f589fed \
-        a0390ca7c3e9b33fb8f6d049bd0b9819 \
+        e730120ebeb8a4582a66569f0e42c1a9 \
         164c3046a7f9720ce6c4240a8433a923 \
         59ecf11bd4fc92531f7e29deb4111a20 \
         7adb8a4c6ab02e9b85282feb836ab048 \
@@ -314,13 +303,11 @@ MD5SUM="92d8e9fb46f5b99a3eb0672093fe62c2 \
         0b935597fb89ded33b231e5b6014c6d2 \
         47580fad08273a52e998f84ef404912e \
         5ab4143491e10a733e15fd16fadc9ee8 \
-        dc106924da0261fec2bb0fe52fcbd9e6 \
         1dd32d3696f001cddcb5f51ffec8912d \
         f9ddf92ded75c1df47b2dd1379a482fd \
         747ad92c032b3dfd1fc3b4ed2c5226d3 \
         03ac333203202f17d0eb0b3eeed8215a \
         865cb5035f6b3dba04196ba04d15fab6 \
-        5c16a07e83766851ccb68168ebab6e65 \
         27c8879041324b03866b82c2e744dca7 \
         6760292aaf3f1484be67db2635c1ba47 \
         54bebb5153d4246ef2ec317853526f68 \
@@ -347,7 +334,6 @@ MD5SUM="92d8e9fb46f5b99a3eb0672093fe62c2 \
         755ac14da0a082d51ada6bca10c0e226 \
         97be31a2db00ee5bfc66780ac5deecba \
         dedd58b69b92bf3e5d9e8a6a9e4ba234 \
-        8481c2ba6ccba2a4e09c730daf7cd17c \
         3dcd0f89abb6723ee3ddc24a7673a9c0 \
         0a6b86d84ce6703664485db94718c08a \
         7e95fca8d43092c60eb79276287cca3f \
@@ -360,11 +346,11 @@ MD5SUM="92d8e9fb46f5b99a3eb0672093fe62c2 \
         f1358be8c98b98837cbd2cf51e75f8b3 \
         47a71e25c316729a529ade4ce1ba5f5c \
         070868d210a8cb42fd21780fe5724562 \
-        fc7440a3b755967e1786b6ac75ed537c \
-        986bef3f348dbaeeb2f730f42026d43f \
-        391ca997062ecf1d14d23b23519bc1b8 \
+        ca98005bb8c6a3fc3d2f3d572f91e48d \
+        b59e8ecaac502ea23eddb10c7620572b \
+        07adcbc547ddd98a8584cd61425c8485 \
         75fc45d61dd0b86a54ed8337032d2da5 \
-        d99c148c98a0b9b11c6afef31170e3a4 \
+        9589e01c8ddfc9c4f92c69a3a0c48c9b \
         231b13bd1be7e3f77fe28b6733bb79ee \
         3a5926eb39c1cc6f37b32e5a6d1b0ad0 \
         6c623a8eed8450399ec323a72e96855c \
