@@ -3,7 +3,7 @@
 # Slackware build script for haskell-ShellCheck
 
 # Copyright 2017-2018, 2020-2021 Andrew Clemons, Wellington New Zealand
-# Copyright 2022,2024-2025 Andrew Clemons, Tokyo Japan
+# Copyright 2022,2024-2027 Andrew Clemons, Tokyo Japan
 # All rights reserved.
 #
 # Redistribution and use of this script, with or without modification, is
@@ -26,14 +26,12 @@
 cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=haskell-ShellCheck
-VERSION=${VERSION:-0.11.0}
+VERSION=${VERSION:-0.12.0}
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
 
 SRCNAM="$( echo $PRGNAM | cut -d- -f2- )"
-
-GHC_VERSION=$(ghc --numeric-version)
 
 if [ -z "$ARCH" ]; then
   case "$( uname -m )" in
@@ -77,14 +75,17 @@ cd $TMP
 rm -rf $SRCNAM-$VERSION
 tar xvf $CWD/$SRCNAM-$VERSION.tar.gz
 cd $SRCNAM-$VERSION
-cat << EOF > Setup.hs
-module Main (main) where
+tar xvf $CWD/$PRGNAM-$VERSION-vendor.tar.gz
 
-import Distribution.Simple
+(
+  cd _cabal_deps
+  for t in *.tar.gz ; do tar xf "$t" ; done
+  for r in revisions/*.cabal ; do
+    dep="$(basename $r .cabal)"
+    cp "$r" "$dep/${dep%-*}.cabal"
+  done
+)
 
-main :: IO ()
-main = defaultMain
-EOF
 chown -R root:root .
 find -L . \
  \( -perm 777 -o -perm 775 -o -perm 750 -o -perm 711 -o -perm 555 \
@@ -92,25 +93,22 @@ find -L . \
  \( -perm 666 -o -perm 664 -o -perm 640 -o -perm 600 -o -perm 444 \
   -o -perm 440 -o -perm 400 \) -exec chmod 644 {} \;
 
-CFLAGS="$SLKCFLAGS" \
-CXXFLAGS="$SLKCFLAGS" \
-runghc Setup configure \
-  --prefix=/usr \
-  --libdir=/usr/lib${LIBDIRSUFFIX} \
-  --libsubdir=ghc-${GHC_VERSION}/$SRCNAM-$VERSION \
-  --enable-shared \
-  --enable-library-profiling \
-  --docdir=/usr/doc/$PRGNAM-$VERSION
+echo "packages:" > cabal.project.local
 
-runghc Setup build
-runghc Setup haddock
-runghc Setup copy --destdir=$PKG
-runghc Setup register --gen-pkg-config
+sed -e 's/_[0-9]*$//' -e 's/^/  _cabal_deps\//' _cabal_deps/manifest >> cabal.project.local
 
-PKGCONFD=/usr/lib${LIBDIRSUFFIX}/ghc-${GHC_VERSION}/package.conf.d
-PKGID=$( grep -E "^id: " $SRCNAM-$VERSION.conf | sed "s/[[:space:]][[:space:]]*/ /" | cut -d" " -f2 )
-mkdir -p $PKG/$PKGCONFD
-mv $SRCNAM-$VERSION.conf $PKG/$PKGCONFD/$PKGID.conf
+printf "tests: False\nbenchmarks: False\n" >> cabal.project.local
+
+CABAL_DIR=$(pwd)/.cabal
+export CABAL_DIR
+
+mkdir -p "$CABAL_DIR"
+true > "$CABAL_DIR/config"
+
+jval="$(echo "$MAKEFLAGS" | grep -o "\-j *[0-9]*" | grep -o "[0-9]*")" || true
+
+cabal build -j${jval:-1} exe:shellcheck
+install -D -m0755 "$(cabal list-bin exe:shellcheck)" $PKG/usr/bin/shellcheck
 
 find $PKG -print0 | xargs -0 file | grep -e "executable" -e "shared object" | grep ELF \
   | cut -f 1 -d : | xargs strip --strip-unneeded 2> /dev/null || true
@@ -131,7 +129,6 @@ cat $CWD/$PRGNAM.SlackBuild > $PKG/usr/doc/$PRGNAM-$VERSION/$PRGNAM.SlackBuild
 
 mkdir -p $PKG/install
 cat $CWD/slack-desc > $PKG/install/slack-desc
-cat $CWD/doinst.sh > $PKG/install/doinst.sh
 
 cd $PKG
 /sbin/makepkg -l y -c n $OUTPUT/$PRGNAM-$VERSION-$ARCH-$BUILD$TAG.$PKGTYPE
