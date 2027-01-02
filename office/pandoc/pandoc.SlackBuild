@@ -9,12 +9,12 @@
 cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=pandoc
-VERSION=${VERSION:-2.17.1.1}
+VERSION=${VERSION:-3.8.3}
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
 
-GHC_VERSION=$(ghc --numeric-version)
+SRCNAM=pandoc-cli
 
 if [ -z "$ARCH" ]; then
   case "$( uname -m )" in
@@ -24,9 +24,6 @@ if [ -z "$ARCH" ]; then
   esac
 fi
 
-# If the variable PRINT_PACKAGE_NAME is set, then this script will report what
-# the name of the created package would be, and then exit. This information
-# could be useful to other scripts.
 if [ ! -z "${PRINT_PACKAGE_NAME}" ]; then
   echo "$PRGNAM-$VERSION-$ARCH-$BUILD$TAG.$PKGTYPE"
   exit 0
@@ -39,15 +36,15 @@ OUTPUT=${OUTPUT:-/tmp}
 if [ "$ARCH" = "i586" ]; then
   SLKCFLAGS="-O2 -march=i586 -mtune=i686"
   LIBDIRSUFFIX=""
-  TARARCH=i386
 elif [ "$ARCH" = "i686" ]; then
   SLKCFLAGS="-O2 -march=i686 -mtune=i686"
   LIBDIRSUFFIX=""
-  TARARCH=i386
 elif [ "$ARCH" = "x86_64" ]; then
   SLKCFLAGS="-O2 -fPIC"
   LIBDIRSUFFIX="64"
-  TARARCH="x86_64"
+elif [ "$ARCH" = "aarch64" ]; then
+  SLKCFLAGS="-O2 -fPIC"
+  LIBDIRSUFFIX="64"
 else
   SLKCFLAGS="-O2"
   LIBDIRSUFFIX=""
@@ -58,9 +55,26 @@ set -e
 rm -rf $PKG
 mkdir -p $TMP $PKG $OUTPUT
 cd $TMP
-rm -rf $PRGNAM-$VERSION
-tar xvf $CWD/$PRGNAM-$VERSION.tar.gz
-cd $PRGNAM-$VERSION
+rm -rf $SRCNAM-$VERSION
+tar xvf $CWD/$SRCNAM-$VERSION.tar.gz
+cd $SRCNAM-$VERSION
+tar xvf $CWD/$PRGNAM-$VERSION-vendor.tar.gz
+
+(
+  cd _cabal_deps
+  for t in *.tar.gz ; do tar xf "$t" ; done
+  for r in revisions/*.cabal ; do
+    dep="$(basename $r .cabal)"
+    cp "$r" "$dep/${dep%-*}.cabal"
+  done
+)
+
+# we need to upgrade ghc so we can move to a newer pandoc. patch this for now
+# to get it compiling on 32bit.
+if [ "$ARCH" = "i586" ] || [ "$ARCH" = "i686" ]; then
+  zcat $CWD/cborg-0.2.10.0-i386.patch.gz | patch -d _cabal_deps/cborg-0.2.10.0 -p1 || exit 1
+fi
+
 chown -R root:root .
 find -L . \
  \( -perm 777 -o -perm 775 -o -perm 750 -o -perm 711 -o -perm 555 \
@@ -68,44 +82,43 @@ find -L . \
  \( -perm 666 -o -perm 664 -o -perm 640 -o -perm 600 -o -perm 444 \
   -o -perm 440 -o -perm 400 \) -exec chmod 644 {} \;
 
-# --enable-executable-dynamic seems to only add the build directory to the
-# rpath but not /usr/lib*/ghc-*/pandoc-*, so libHSpandoc cannot be loaded if
-# the build directory is removed.  For now, we build a static executable.
-CFLAGS="$SLKCFLAGS" \
-CXXFLAGS="$SLKCFLAGS" \
-runghc Setup.hs configure \
-  --prefix=/usr \
-  --libdir=/usr/lib$LIBDIRSUFFIX \
-  --libsubdir=ghc-$GHC_VERSION/$PRGNAM-$VERSION \
-  --enable-shared \
-  --enable-library-profiling \
-  --docdir=/usr/doc/$PRGNAM-$VERSION
+echo "packages:" > cabal.project.local
 
-runghc Setup.hs build
-runghc Setup.hs haddock
-runghc Setup.hs copy --destdir=$PKG
-runghc Setup.hs register --gen-pkg-config
+sed -e 's/_[0-9]*$//' -e 's/^/  _cabal_deps\//' _cabal_deps/manifest >> cabal.project.local
 
-PKGCONFD=/usr/lib${LIBDIRSUFFIX}/ghc-${GHC_VERSION}/package.conf.d
-PKGID=$( grep -E "^id: " $PRGNAM-$VERSION.conf | cut -d" " -f2 )
-mkdir -p $PKG/$PKGCONFD
-mv $PRGNAM-$VERSION.conf $PKG/$PKGCONFD/$PKGID.conf
+printf "tests: False\nbenchmarks: False\n" >> cabal.project.local
+printf "constraints: pandoc +embed_data_files\n" >> cabal.project.local
 
-rmdir --ignore-fail-on-non-empty $PKG/usr/share
-install -Dm644 man/pandoc.1 $PKG/usr/man/man1/pandoc.1
+CABAL_DIR=$(pwd)/.cabal
+export CABAL_DIR
+
+mkdir -p "$CABAL_DIR"
+true > "$CABAL_DIR/config"
+
+jval="$(echo "$MAKEFLAGS" | grep -o "\-j *[0-9]*" | grep -o "[0-9]*")" || true
+
+cabal build -j${jval:-1} exe:pandoc
+install -D -m0755 "$(cabal list-bin exe:pandoc)" $PKG/usr/bin/pandoc
+
+ln -s pandoc $PKG/usr/bin/pandoc-lua
+
+find $PKG -print0 | xargs -0 file | grep -e "executable" -e "shared object" | grep ELF \
+  | cut -f 1 -d : | xargs strip --strip-unneeded 2> /dev/null || true
+
+install -D -m0644 man/pandoc.1 $PKG/usr/man/man1/pandoc.1
+install -D -m0644 man/pandoc-lua.1 $PKG/usr/man/man1/pandoc-lua.1
 find $PKG/usr/man -type f -exec gzip -9 {} \;
 for i in $( find $PKG/usr/man -type l ) ; do ln -s $( readlink $i ).gz $i.gz ; rm $i ; done
+
 mkdir -p $PKG/usr/doc/$PRGNAM-$VERSION
-cp -a \
-  AUTHORS.md BUGS CONTRIBUTING.md COPYING.md COPYRIGHT INSTALL.md MANUAL.txt README.md changelog.md \
-  $PKG/usr/doc/$PRGNAM-$VERSION
+( cd _cabal_deps/$PRGNAM-$VERSION
+  cp -a \
+    AUTHORS.md BUGS CONTRIBUTING.md COPYING.md COPYRIGHT INSTALL.md MANUAL.txt README.md changelog.md \
+    $PKG/usr/doc/$PRGNAM-$VERSION
+)
 cat $CWD/$PRGNAM.SlackBuild > $PKG/usr/doc/$PRGNAM-$VERSION/$PRGNAM.SlackBuild
 
-# Remove duplicate files in usr/share/$ARCH-linux-ghc-$GHC_VERSION/$PRGNAM-$VERSION
-rm $PKG/usr/share/$TARARCH-linux-ghc-$GHC_VERSION/$PRGNAM-$VERSION/COPYRIGHT
-
 mkdir -p $PKG/install
-cat $CWD/doinst.sh > $PKG/install/doinst.sh
 cat $CWD/slack-desc > $PKG/install/slack-desc
 
 cd $PKG
